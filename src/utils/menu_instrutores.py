@@ -70,7 +70,10 @@ def atualizar():
 
     telefone = ler_texto("Telefone", instrutor.get_telefone_instrutor())
 
-    controller.atualizar(id_instrutor, nome, email, telefone)
+    # Verifica se a atualizacao foi realizada
+    if not controller.atualizar(id_instrutor, nome, email, telefone):
+        print("\nNão foi possível atualizar o instrutor.")
+        return
 
     # Exibe o documento atualizado conforme o edital
     print("\nInstrutor atualizado com sucesso!")
@@ -109,5 +112,9 @@ def excluir():
         print("O instrutor não pode ser excluído enquanto possuir treinos relacionados.")
         return
 
-    controller.deletar(id_instrutor)
+    # Verifica se a exclusao foi realizada
+    if not controller.deletar(id_instrutor):
+        print("\nNão foi possível excluir o instrutor.")
+        return
+
     print("\nInstrutor excluído com sucesso!")

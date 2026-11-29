@@ -119,16 +119,20 @@ def atualizar():
     if id_aluno is None:
         return
 
+    # Preserva os segundos da data e hora original
     data_atual = frequencia.get_data_hora_entrada().strftime(
-        "%Y-%m-%d %H:%M"
+        "%Y-%m-%d %H:%M:%S"
     )
 
     data_hora = ler_texto(
-        "Data e hora da entrada (AAAA-MM-DD HH:MM)",
+        "Data e hora da entrada (AAAA-MM-DD HH:MM ou HH:MM:SS)",
         data_atual
     )
 
-    controller.atualizar(id_frequencia, id_aluno, data_hora)
+    # Verifica se a atualizacao foi realizada
+    if not controller.atualizar(id_frequencia, id_aluno, data_hora):
+        print("\nNão foi possível atualizar a frequência.")
+        return
 
     # Exibe o documento atualizado conforme o edital
     print("\nFrequência atualizada com sucesso!")
@@ -164,6 +168,10 @@ def excluir():
         return False
 
     # FREQUENCIA nao possui colecoes filhas no modelo atual
-    controller.deletar(id_frequencia)
+
+    # Verifica se a exclusao foi realizada
+    if not controller.deletar(id_frequencia):
+        print("\nNão foi possível excluir a frequência.")
+        return
 
     print("\nFrequência excluída com sucesso!")

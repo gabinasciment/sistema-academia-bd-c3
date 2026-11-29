@@ -2,9 +2,9 @@
 [
     {
         "$lookup": {
-            "from": "ALUNO",
-            "localField": "ID_ALUNO",
-            "foreignField": "ID_ALUNO",
+            "from": "aluno",
+            "localField": "id_aluno",
+            "foreignField": "id_aluno",
             "as": "aluno"
         }
     },
@@ -13,9 +13,9 @@
     },
     {
         "$lookup": {
-            "from": "INSTRUTOR",
-            "localField": "ID_INSTRUTOR",
-            "foreignField": "ID_INSTRUTOR",
+            "from": "instrutor",
+            "localField": "id_instrutor",
+            "foreignField": "id_instrutor",
             "as": "instrutor"
         }
     },
@@ -25,17 +25,17 @@
     {
         "$project": {
             "_id": 0,
-            "ID_TREINO": 1,
-            "treino": "$NOME_TREINO",
-            "OBJETIVO": 1,
-            "aluno": "$aluno.NOME_ALUNO",
-            "instrutor": "$instrutor.NOME_INSTRUTOR",
-            "DATA_CRIACAO": 1
+            "id_treino": 1,
+            "treino": "$nome_treino",
+            "objetivo": 1,
+            "aluno": "$aluno.nome_aluno",
+            "instrutor": "$instrutor.nome_instrutor",
+            "data_criacao": 1
         }
     },
     {
         "$sort": {
-            "DATA_CRIACAO": -1
+            "data_criacao": -1
         }
     }
 ]

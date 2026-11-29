@@ -63,13 +63,13 @@ class Relatorio:
     def get_relatorio_treinos_por_aluno(self):
         self.exibir(
             "QUANTIDADE DE TREINOS POR ALUNO",
-            "ALUNO",
+            "aluno",
             self.query_relatorio_treinos_por_aluno
         )
 
     def get_relatorio_treinos_com_instrutores(self):
         self.exibir(
             "TREINOS COM ALUNOS E INSTRUTORES",
-            "TREINO",
+            "treino",
             self.query_relatorio_treinos_com_instrutores
         )

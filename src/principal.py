@@ -97,9 +97,15 @@ def relatorios():
             return
 
         try:
-            if opcao in ("1", "2"):
-                # Integracao pendente com o modulo de relatorios
-                print("\nRelatório aguardando integração.")
+            if opcao == "1":
+                # Relatorio de quantidade de treinos por aluno
+                from reports.relatorios import Relatorio
+                Relatorio().get_relatorio_treinos_por_aluno()
+
+            elif opcao == "2":
+                # Relatorio de treinos com alunos e instrutores
+                from reports.relatorios import Relatorio
+                Relatorio().get_relatorio_treinos_com_instrutores()
 
             elif opcao == "3":
                 from utils import menu_treinos

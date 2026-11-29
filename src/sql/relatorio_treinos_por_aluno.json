@@ -2,9 +2,9 @@
 [
     {
         "$lookup": {
-            "from": "TREINO",
-            "localField": "ID_ALUNO",
-            "foreignField": "ID_ALUNO",
+            "from": "treino",
+            "localField": "id_aluno",
+            "foreignField": "id_aluno",
             "as": "treinos"
         }
     },
@@ -18,8 +18,8 @@
     {
         "$project": {
             "_id": 0,
-            "ID_ALUNO": 1,
-            "aluno": "$NOME_ALUNO",
+            "id_aluno": 1,
+            "aluno": "$nome_aluno",
             "quantidade_treinos": 1
         }
     },

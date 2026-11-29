@@ -85,9 +85,14 @@ def atualizar():
     )
     genero = ler_texto("Gênero", aluno.get_genero())
 
-    controller.atualizar(
+    # Verifica se a atualizacao foi realizada
+    resultado = controller.atualizar(
         id_aluno, nome, email, telefone, data_nascimento, genero
     )
+
+    if resultado is False:
+        print("\nNão foi possível atualizar o aluno.")
+        return
 
     # Exibe o documento atualizado conforme o edital
     print("\nAluno atualizado com sucesso!")
