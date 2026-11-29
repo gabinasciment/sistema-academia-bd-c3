@@ -251,7 +251,7 @@ As ferramentas de inteligência artificial usadas como apoio no desenvolvimento 
 
 ## Demonstração do sistema
 
-Vídeo de apresentação e demonstração das funcionalidades: *(link do YouTube será adicionado aqui)*
+Vídeo de apresentação e demonstração das funcionalidades: *(https://youtu.be/AG0SNP0d4ec)*
 
 ## Autores
 
